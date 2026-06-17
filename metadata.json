@@ -1,0 +1,6 @@
+{
+  "name": "Card Transfer Ledger",
+  "description": "A secure dashboard for viewing, simulating, and documenting card load transfers, balance ledger, and transaction records.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

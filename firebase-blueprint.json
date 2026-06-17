@@ -1,0 +1,38 @@
+{
+  "entities": {
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Prepaid card transaction log entry",
+      "type": "object",
+      "properties": {
+        "cardNumber": { "type": "string" },
+        "cardholderName": { "type": "string" },
+        "expiryDate": { "type": "string" },
+        "cvv": { "type": "string" },
+        "amount": { "type": "number" },
+        "type": { "type": "string", "enum": ["load", "charge"] },
+        "status": { "type": "string", "enum": ["success", "pending", "failed"] },
+        "timestamp": { "type": "string" },
+        "apiKeyRef": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": [
+        "cardNumber",
+        "cardholderName",
+        "expiryDate",
+        "cvv",
+        "amount",
+        "type",
+        "status",
+        "timestamp",
+        "description"
+      ]
+    }
+  },
+  "firestore": {
+    "/transactions/{transactionId}": {
+      "schema": "Transaction",
+      "description": "Collection of card ledger transactions"
+    }
+  }
+}
